@@ -1075,14 +1075,14 @@ svg.lucide{flex:none}
 .group>div.absolute button{display:flex;align-items:center;border-radius:8px;padding:.55rem .75rem}
 .group>div.absolute button:hover{background:var(--accent-soft);color:var(--accent-dark)}
 /* beranda */
-#public-content>section:first-child{background:var(--accent-dark);padding-block:3.5rem 6rem}
-#public-content>section:first-child>div{grid-template-columns:1fr;max-width:64rem}
-#public-content>section:first-child .grid.grid-cols-2{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin-bottom:-9rem;gap:.75rem}
-#public-content>section:first-child .grid.grid-cols-2>div{background:var(--surface);color:inherit;border:1px solid var(--line);box-shadow:0 14px 30px -18px #0f172a66;backdrop-filter:none}
-.dark #public-content>section:first-child .grid.grid-cols-2>div{color:#f1f5f9}
-#public-content>section:first-child .grid.grid-cols-2 :is(svg){color:var(--accent-primary)}
-#public-content>section:first-child .grid.grid-cols-2 .text-slate-300{color:#64748b}
-#public-content>section:first-child+section{padding-top:6rem}
+#public-content>section:first-of-type{background:var(--accent-dark);padding-block:3.5rem 6rem}
+#public-content>section:first-of-type>div{grid-template-columns:1fr;max-width:64rem}
+#public-content>section:first-of-type .grid.grid-cols-2{grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));margin-bottom:-9rem;gap:.75rem}
+#public-content>section:first-of-type .grid.grid-cols-2>div{background:var(--surface);color:inherit;border:1px solid var(--line);box-shadow:0 14px 30px -18px #0f172a66;backdrop-filter:none}
+.dark #public-content>section:first-of-type .grid.grid-cols-2>div{color:#f1f5f9}
+#public-content>section:first-of-type .grid.grid-cols-2 :is(svg){color:var(--accent-primary)}
+#public-content>section:first-of-type .grid.grid-cols-2 .text-slate-300{color:#64748b}
+#public-content>section:first-of-type+section{padding-top:6rem}
 #public-content button.rounded-2xl{display:grid;grid-template-columns:auto 1fr;column-gap:.9rem;align-items:center}
 #public-content button.rounded-2xl>div:first-child{grid-row:span 2;margin:0;width:3rem;height:3rem}
 #public-content button.rounded-2xl:hover{transform:translateY(-3px);border-color:var(--accent-primary);box-shadow:0 12px 24px -16px var(--accent-primary)}
@@ -1103,22 +1103,26 @@ svg.lucide{flex:none}
 #bimwin-content label:has(input[type=radio]){padding:.6rem .8rem;border:1px solid var(--line);border-radius:10px}
 #bimwin-content label:has(input:checked){border-color:var(--accent-primary);background:var(--accent-soft);color:#0f172a}
 thead th{white-space:nowrap}tbody tr:hover{background:color-mix(in srgb,var(--accent-primary) 8%,transparent)}
-/* warna pilihan */
-body .bg-emerald-500,body .bg-emerald-600{background-color:var(--accent-primary)}
-body .hover\:bg-emerald-600:hover{background-color:var(--accent-dark)}
-body .hover\:border-emerald-500:hover,body .border-emerald-700{border-color:var(--accent-primary)}
-body .text-emerald-800:not(td *),body .text-emerald-900{color:var(--accent-dark)}
-body .bg-emerald-100:not(td *){background-color:var(--accent-soft)}
-body .text-emerald-300{color:color-mix(in srgb,var(--accent-primary) 30%,white)}
-/* tema klasik */
-body[data-tema="classic-gov"] :is(h1,h2,h3){font-family:Georgia,serif}
-body[data-tema="classic-gov"] :is(.rounded-2xl,.rounded-xl,.rounded-lg,#modal-login>div,.group>div.absolute){border-radius:3px}
-body[data-tema="classic-gov"] #view-public>header{border-bottom:4px double #b8912f}
-body[data-tema="classic-gov"] #public-content>section:first-child{border-bottom:6px double #d4af37;text-align:center}
-body[data-tema="classic-gov"] #public-content>section:first-child .flex{justify-content:center}
-/* tema portal kartu: hanya kartu yang membulat */
-body[data-tema="card-portal"] .rounded-2xl{border-radius:24px;box-shadow:0 18px 34px -26px var(--accent-dark)}
-body[data-tema="card-portal"] #public-content>section:first-child{margin:1rem;border-radius:24px}
+/* ===== 4 tema penuh ===== */
+body[data-tema]{--page:#f3f7f8;--surface:#fff;--line:#d5e3e6;--ink:#0f2a33;--accent-primary:#0e7490;--accent-dark:#123c4c;--accent-soft:#e0f4f8;--r:14px;--head:'Plus Jakarta Sans';background:var(--page);color:var(--ink)}
+body[data-tema="lasem"]{--page:#fbf6f4;--line:#ecd9d3;--ink:#33120f;--accent-primary:#a3261f;--accent-dark:#4a0f0c;--accent-soft:#fbe9e6;--r:4px;--head:Georgia}
+body[data-tema="sawah"]{--page:#f4f8ee;--line:#dce8c9;--ink:#1c2b10;--accent-primary:#4d7c0f;--accent-dark:#263d0a;--accent-soft:#ebf5d8;--r:26px;--head:'El Messiri'}
+body[data-tema="malam"],.dark body[data-tema]{--page:#0b0f1c;--surface:#151b2e;--line:#2b3553;--ink:#edf0fa;--accent-soft:#242c48}
+body[data-tema="malam"]{--accent-primary:#a87b16;--accent-dark:#1d2440;--r:10px}
+body[data-tema] :is(h1,h2,h3){font-family:var(--head),serif}
+body[data-tema] :is(.bg-white,#view-public>header,#admin-sidebar,#view-admin header,#modal-login>div,.group>div.absolute,input,select,textarea){background-color:var(--surface);color:var(--ink)}
+body[data-tema] :is(#view-admin,#view-bimwin,.bg-slate-50,thead){background-color:var(--page)}
+body[data-tema] :is(.border,.border-b,.border-t,.border-r,input,select,textarea){border-color:var(--line)}
+body[data-tema] :is(.rounded-2xl,.rounded-xl,#modal-login>div){border-radius:var(--r)}
+body[data-tema="malam"] :is(.text-slate-500,.text-slate-600,.text-slate-700,.text-slate-900){color:#a9b3d1}
+body[data-tema="lasem"] #public-content>section:first-of-type{border-bottom:8px double #e8b64c}
+body[data-tema="sawah"] #public-content>section:first-of-type{border-radius:0 0 4rem 4rem;text-align:center}
+body[data-tema="sawah"] #public-content>section:first-of-type .flex{justify-content:center}
+#slider{position:relative;height:clamp(200px,42vw,460px);overflow:hidden;background:var(--accent-dark)}
+#slider figure{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .9s}#slider figure.on{opacity:1}
+#slider img{width:100%;height:100%;object-fit:cover}
+#slider figcaption{position:absolute;inset:auto 0 0;padding:2.5rem 1.25rem 1.5rem;background:linear-gradient(transparent,#000b);color:#fff;font-weight:700;text-align:center}
+#slider button{position:absolute;top:45%;width:2.5rem;height:2.5rem;border-radius:99px;background:#0007;color:#fff;font-size:1.4rem}
 /* animasi */
 #toast:not(.hidden){animation:rise .3s}
 .enter>*{animation:rise .4s backwards}
@@ -1200,29 +1204,6 @@ window.showAdminPage=p=>{adm(p);mark('.adm-nav','showAdminPage',p,'on')};
 window.showBimwinPage=p=>{bim(p);mark('#view-bimwin button','showBimwinPage',p,'bim-on')};
 })();
 </script>
-<!-- ===== TEMA & WARNA ===== -->
-<script>
-(()=>{
-const apply=window.applyThemeAndIdentity;
-window.applyThemeAndIdentity=()=>{apply();document.body.dataset.tema=DB.tampilan.tema||'emerald-modern'};
-applyThemeAndIdentity();
-document.getElementById('admin-content').addEventListener('change',async e=>{
-  const {name,value}=e.target;
-  if(name!=='tema'&&name!=='warna') return;
-  DB.tampilan[name]=value; saveLocalDB(); applyThemeAndIdentity();
-  const online=window.KUA_CONFIG&&window.KUA_CONFIG.API_URL;
-  const res=await apiCall({action:'save_kv',sheet:'TAMPILAN',data:{[name]:value}});
-  if(online&&!(res&&res.ok)) return toast('Diterapkan di perangkat ini, tetapi gagal tersimpan ke server.','error');
-  toast(name==='tema'?'Tema diterapkan.':'Warna diterapkan.');
-});
-// pengunjung lain mengikuti tema & warna yang tersimpan di server
-apiCall({action:'bootstrap'},true).then(r=>{
-  if(!r||!r.ok||!r.tampilan) return;
-  ['tema','warna'].forEach(k=>{if(r.tampilan[k]) DB.tampilan[k]=r.tampilan[k]});
-  saveLocalDB(); applyThemeAndIdentity();
-});
-})();
-</script>
 <!-- ===== IKON ===== -->
 <script>
 (()=>{
@@ -1252,6 +1233,81 @@ function decorate(){
 let wait;
 new MutationObserver(()=>{wait||=requestAnimationFrame(()=>{wait=0;decorate()})}).observe(document.body,{childList:true,subtree:true});
 decorate();
+})();
+</script>
+<!-- ===== SLIDE, UPLOAD, TEMA, SINKRONISASI ===== -->
+<script>
+(()=>{
+const THEMES={pesisir:'Pesisir Rembang',lasem:'Merah Batik Lasem',sawah:'Hijau Sawah',malam:'Malam Emas'};
+const SERVICES=Object.keys(SERVICE_META), LISTS=['soal','modul','staf','bimwin_users',...SERVICES];
+const online=!!(window.KUA_CONFIG&&window.KUA_CONFIG.API_URL);
+const $=s=>document.querySelector(s);
+const applyOld=window.applyThemeAndIdentity;
+window.applyThemeAndIdentity=()=>{applyOld();document.body.dataset.tema=THEMES[DB.tampilan.tema]?DB.tampilan.tema:'pesisir'};
+
+/* foto: diperkecil agar muat dalam satu sel Sheets */
+const shrink=file=>new Promise((ok,no)=>{const img=new Image();img.onload=()=>{let w=Math.min(img.width,1200),q=.8,out;do{const c=document.createElement('canvas');c.width=w;c.height=img.height*w/img.width;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);w*=.85;q=Math.max(.5,q-.05)}while(out.length>45000);URL.revokeObjectURL(img.src);ok(out)};img.onerror=no;img.src=URL.createObjectURL(file)});
+function picker(done){const i=document.createElement('input');i.type='file';i.accept='image/*';i.className='block text-xs mt-1';i.onchange=async()=>{if(!i.files[0])return;try{done(await shrink(i.files[0]))}catch{toast('File bukan gambar yang didukung.','error')}};return i}
+function uploads(){document.querySelectorAll('input[name=foto_kepala],input[name=foto_url]').forEach(inp=>{if(inp.dataset.up)return;inp.dataset.up=1;inp.type='hidden';const img=new Image();img.className='h-16 w-16 object-cover rounded-lg';img.hidden=!inp.value;if(inp.value)img.src=inp.value;inp.after(img,picker(d=>{inp.value=d;img.src=d;img.hidden=false;toast('Foto siap, tekan simpan/tambah.')}))})}
+new MutationObserver(uploads).observe(document.body,{childList:true,subtree:true});
+
+/* slide depan */
+const pub=window.showPublicPage;let timer;
+window.showPublicPage=(p,s)=>{pub(p,s);clearInterval(timer);if(p!=='home')return;
+ const list=[1,2,3,4,5].filter(n=>DB.tampilan['slide'+n]);if(!list.length)return;
+ const box=document.createElement('div');box.id='slider';
+ const figs=list.map(n=>{const f=document.createElement('figure'),i=new Image(),c=document.createElement('figcaption');i.src=DB.tampilan['slide'+n];c.textContent=DB.tampilan['judul'+n]||'';i.alt=c.textContent;f.append(i);if(c.textContent)f.append(c);box.append(f);return f});
+ let at=0;const go=d=>{figs[at].classList.remove('on');at=(at+d+figs.length)%figs.length;figs[at].classList.add('on')};go(0);
+ if(figs.length>1){[['‹',-1,'left'],['›',1,'right']].forEach(([t,d,side])=>{const b=document.createElement('button');b.textContent=t;b.style[side]='.75rem';b.ariaLabel=d<0?'Sebelumnya':'Berikutnya';b.onclick=()=>go(d);box.append(b)});timer=setInterval(()=>go(1),5000)}
+ $('#public-content').prepend(box)};
+
+/* menu Tampilan baru */
+const set=(k,v)=>{DB.tampilan[k]=v;saveLocalDB();applyThemeAndIdentity()};
+const make=(tag,props,parent)=>{const n=Object.assign(document.createElement(tag),props);parent.append(n);return n};
+function tampilan(){
+ const w=$('#admin-content');w.innerHTML='';const card='rounded-2xl border bg-white p-5 mb-4';
+ const a=make('div',{className:card},w);make('h3',{className:'font-bold mb-3',textContent:'Tema website'},a);
+ const g=make('div',{className:'grid sm:grid-cols-4 gap-2'},a);
+ Object.entries(THEMES).forEach(([k,l])=>make('button',{className:'p-3 rounded-xl border text-sm font-semibold '+(document.body.dataset.tema===k?'bg-accent text-white':''),textContent:l,onclick:()=>{set('tema',k);tampilan();toast('Tema diterapkan.')}},g));
+ const b=make('div',{className:card},w);make('h3',{className:'font-bold mb-3',textContent:'Slide foto halaman depan'},b);
+ const sg=make('div',{className:'grid sm:grid-cols-2 lg:grid-cols-3 gap-3'},b);
+ [1,2,3,4,5].forEach(n=>{const c=make('div',{className:'rounded-xl border p-3 text-xs'},sg),src=DB.tampilan['slide'+n];
+  if(src)make('img',{src,alt:'Slide '+n,className:'w-full h-28 object-cover rounded-lg'},c);else make('div',{textContent:'Slide '+n+' masih kosong',className:'h-28 grid place-items-center'},c);
+  c.append(picker(d=>{set('slide'+n,d);tampilan();toast('Foto slide tersimpan.')}));
+  make('input',{value:DB.tampilan['judul'+n]||'',placeholder:'Judul foto',className:'w-full border rounded-lg px-2 py-1.5 my-2',onchange:e=>{set('judul'+n,e.target.value);toast('Judul disimpan.')}},c);
+  if(src)make('button',{textContent:'Hapus foto',className:'text-rose-600 font-semibold',onclick:()=>{set('slide'+n,'');tampilan()}},c)});
+ const m=make('div',{className:card},w);make('h3',{className:'font-bold mb-2',textContent:'Logo dan menu depan'},m);
+ make('label',{className:'block text-xs',textContent:'Upload logo KUA'},m).append(picker(d=>{set('logo_kua',d);toast('Logo disimpan.')}));
+ [['menu_profil','Profil'],['menu_layanan','Layanan'],['menu_daftar','Daftar BIMWIN'],['menu_kontak','Kontak']].forEach(([k,l])=>{const lab=make('label',{className:'flex gap-2 mt-2 text-sm'},m);make('input',{type:'checkbox',checked:DB.tampilan[k]!==false&&DB.tampilan[k]!=='false',onchange:e=>set(k,e.target.checked)},lab);lab.append(l)});
+}
+const adm=window.showAdminPage;window.showAdminPage=p=>{adm(p);if(p==='tampilan')tampilan()};
+
+/* sinkronisasi Google Sheets */
+let token='',role='',snap={},queue=Promise.resolve();
+const raw=window.apiCall, save=window.saveLocalDB;
+const copy=()=>JSON.parse(JSON.stringify(DB));
+const bool=o=>{for(const k in o)if(o[k]==='true'||o[k]==='false')o[k]=o[k]==='true';return o};
+function merge(d){['identitas','tampilan'].forEach(k=>d[k]&&Object.assign(DB[k],bool(d[k])));[...LISTS,'hasil'].forEach(k=>d[k]&&(DB[k]=d[k]));save();snap=copy()}
+const send=p=>queue=queue.then(async()=>{const r=await raw({...p,token});if(!r||!r.ok)toast((r&&r.error)||'Gagal menyimpan ke server.','error')});
+window.saveLocalDB=()=>{save();if(!token||role!=='admin')return;
+ ['identitas','tampilan'].forEach(k=>{const data={};for(const f in DB[k])if(String(DB[k][f])!==String(snap[k][f]))data[f]=DB[k][f];if(Object.keys(data).length)send({action:'save_kv',sheet:k.toUpperCase(),data})});
+ LISTS.forEach(k=>{const sheet=k.toUpperCase(),old=new Map((snap[k]||[]).map(x=>[x.id,JSON.stringify(x)]));
+  (DB[k]||[]).forEach(x=>{if(old.get(x.id)!==JSON.stringify(x)){const {password,...data}=x;send({action:'save_row',sheet,data})}old.delete(x.id)});
+  old.forEach((_,id)=>send({action:'delete_row',sheet,id}))});
+ snap=copy()};
+if(online){
+ window.apiCall=async(p,get)=>{const r=await raw(p,get);if(!r)return{ok:false,error:'Server tidak dapat dihubungi.'};
+  if(p.action==='login'&&r.ok){token=r.token;role=r.role;const d=await raw({action:'pull',token});if(!d||!d.ok)return{ok:false,error:'Gagal mengambil data. Pastikan Code.gs terbaru sudah di-deploy.'};merge(d.data)}
+  return r};
+ const out=window.logout;window.logout=()=>{token=role='';localStorage.removeItem(STORAGE_KEY);LISTS.concat('hasil').forEach(k=>DB[k]=[]);out();load()};
+ const exam=window.submitExam;window.submitExam=(e,j)=>{exam(e,j);const h=DB.hasil.at(-1);send({action:'submit_ujian',jenis:h.jenis,skor:h.skor,total_soal:h.total_soal})};
+ const pw=window.resetBimwinPw;window.resetBimwinPw=id=>{pw(id);const u=DB.bimwin_users.find(x=>x.id===id);if(u&&u.password)send({action:'reset_bimwin_pw',id,new_password:u.password})};
+ const cred=window.resetAdminCred;window.resetAdminCred=e=>{const d=Object.fromEntries(new FormData(e.target));cred(e);send({action:'reset_admin_cred',...d})};
+ $('#login-demo-hint')?.remove();
+}
+function load(){if(!online){showPublicPage('home');return}
+ raw({action:'bootstrap'},true).then(r=>{if(r&&r.ok){Object.assign(DB.identitas,r.identitas);Object.assign(DB.tampilan,bool(r.tampilan));DB.staf=r.staf;SERVICES.forEach(k=>DB[k]=Array.from({length:r.counts[k.toLowerCase()]||0},()=>({})));DB.bimwin_users=Array.from({length:r.counts.bimwin},()=>({}))}applyThemeAndIdentity();if(!token)showPublicPage('home')})}
+applyThemeAndIdentity();load();
 })();
 </script>
 </body>
