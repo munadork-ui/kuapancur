@@ -1306,8 +1306,19 @@ if(online){
  $('#login-demo-hint')?.remove();
 }
 function load(){if(!online){showPublicPage('home');return}
- raw({action:'bootstrap'},true).then(r=>{if(r&&r.ok){Object.assign(DB.identitas,r.identitas);Object.assign(DB.tampilan,bool(r.tampilan));DB.staf=r.staf;SERVICES.forEach(k=>DB[k]=Array.from({length:r.counts[k.toLowerCase()]||0},()=>({})));DB.bimwin_users=Array.from({length:r.counts.bimwin},()=>({}))}applyThemeAndIdentity();if(!token)showPublicPage('home')})}
+ raw({action:'bootstrap'},true).then(r=>{if(r&&r.ok){Object.assign(DB.identitas,r.identitas);Object.assign(DB.tampilan,bool(r.tampilan));DB.staf=r.staf;SERVICES.forEach(k=>DB[k]=(r.layanan&&r.layanan[k])||[]);DB.bimwin_users=Array.from({length:r.counts.bimwin},()=>({}))}applyThemeAndIdentity();if(!token)showPublicPage('home')})}
 applyThemeAndIdentity();load();
+})();
+</script>
+<!-- ===== CONTOH ISIAN ===== -->
+<script>
+(()=>{
+const box=document.getElementById('admin-content');
+new MutationObserver(()=>{
+  const ex=defaultDB[activeManajemenKey][0], form=box.querySelector('form[onsubmit^="addServiceRow"]');
+  if(!form) return;
+  SERVICE_META[activeManajemenKey].cols.forEach(c=>{form.elements[c].placeholder=c.replace(/_/g,' ')+', contoh: '+ex[c]});
+}).observe(box,{childList:true});
 })();
 </script>
 </body>
