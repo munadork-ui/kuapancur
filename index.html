@@ -1057,7 +1057,7 @@ function submitExam(e, jenis) {
   applyThemeAndIdentity();
   showPublicPage('home');
   if (window.KUA_CONFIG && window.KUA_CONFIG.API_URL) {
-    document.getElementById('mode-badge').textContent = 'Terintegrasi ke database KUA Pancur';
+    document.getElementById('mode-badge').textContent = 'Terhubung Google Sheets';
   }
 })();
 </script>
@@ -1098,7 +1098,7 @@ svg.lucide{flex:none}
 #admin-sidebar{background:var(--surface);color:inherit;border-right:1px solid var(--line)}
 #admin-sidebar .text-white{color:inherit}#admin-sidebar .text-emerald-400,#admin-sidebar .text-emerald-300{color:var(--accent-primary)}
 #admin-sidebar .border-slate-800{border-color:var(--line)}
-#admin-sidebar nav button:hover{background:var(--accent-soft)!important;color:var(--accent-dark)}
+#admin-sidebar nav button:hover:not(.on){background:var(--accent-soft)!important;color:var(--accent-dark)}
 .adm-nav.on{background:var(--accent-primary)!important;color:#fff!important;font-weight:700}
 .adm-nav>svg{width:2rem;height:2rem;padding:.45rem;border-radius:8px;background:var(--accent-soft);color:var(--accent-primary)}
 /* portal bimwin */
@@ -1302,7 +1302,7 @@ window.saveLocalDB=()=>{save();if(!token||role!=='admin')return;
  snap=copy()};
 if(online){
  window.apiCall=async(p,get)=>{const r=await raw(p,get);if(!r)return{ok:false,error:'Server tidak dapat dihubungi.'};
-  if(p.action==='login'&&r.ok){token=r.token;role=r.role;const d=await raw({action:'pull',token});if(!d||!d.ok)return{ok:false,error:'Gagal mengambil data. Pastikan Code.gs terbaru sudah di-deploy.'};merge(d.data)}
+  if(p.action==='login'&&r.ok){token=r.token;role=r.role;const d=r.data?{ok:true,data:r.data}:await raw({action:'pull',token});if(!d||!d.ok)return{ok:false,error:'Gagal mengambil data. Pastikan Code.gs terbaru sudah di-deploy.'};merge(d.data)}
   return r};
  const out=window.logout;window.logout=()=>{token=role='';localStorage.removeItem(STORAGE_KEY);LISTS.concat('hasil').forEach(k=>DB[k]=[]);out();load()};
  const exam=window.submitExam;window.submitExam=(e,j)=>{exam(e,j);const h=DB.hasil.at(-1);send({action:'submit_ujian',jenis:h.jenis,skor:h.skor,total_soal:h.total_soal})};
@@ -1324,6 +1324,37 @@ new MutationObserver(()=>{
   if(!form) return;
   SERVICE_META[activeManajemenKey].cols.forEach(c=>{form.elements[c].placeholder=c.replace(/_/g,' ')+', contoh: '+ex[c]});
 }).observe(box,{childList:true});
+})();
+</script>
+<!-- ===== PERBAIKAN BUG ===== -->
+<style>@media(max-width:1023px){#view-admin:has(#admin-sidebar:not(.-translate-x-full))::after{content:'';position:fixed;inset:0;z-index:30;background:#02061780}}</style>
+<script>
+(()=>{
+// tombol menunjukkan proses dan tidak bisa ditekan dua kali
+['handleLogin','handleRegister'].forEach(name=>{
+  const run=window[name]; let busy=false;
+  window[name]=async e=>{
+    e.preventDefault(); if(busy) return; busy=true;
+    const btn=e.target.querySelector('button[type=submit],button:not([type])'), label=btn&&btn.innerHTML;
+    if(btn){btn.disabled=true;btn.style.opacity=.7;btn.textContent='Memproses, mohon tunggu…'}
+    try{await run(e)}finally{busy=false;if(btn){btn.disabled=false;btn.style.opacity='';btn.innerHTML=label}}
+  };
+});
+// klik di luar atau tombol Esc menutup sidebar dan menu HP
+const side=document.getElementById('admin-sidebar'), menu=document.getElementById('mobile-menu');
+const closeSide=()=>side.classList.add('-translate-x-full');
+document.addEventListener('click',e=>{
+  if(!side.contains(e.target)&&!e.target.closest('[onclick="toggleAdminSidebar()"]')) closeSide();
+  if(!menu.classList.contains('hidden')&&!e.target.closest('#view-public>header')) toggleMobileMenu();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSide();toggleMobileMenu()}});
+// sudah login lalu membuka "Halaman Website": tombol Login kembali ke panel tanpa login ulang
+const open=window.openLoginModal;
+window.openLoginModal=()=>{
+  if(!currentSession) return open();
+  document.getElementById('view-public').classList.add('hidden');
+  document.getElementById('view-'+currentSession.role).classList.remove('hidden');
+};
 })();
 </script>
 </body>
