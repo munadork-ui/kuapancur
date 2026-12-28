@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Data | GAS + Sheets/Supabase + Vercel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>Portal Web Modern</h1>
+          <p class="subtitle">Google Apps Script • Sheets / Supabase • Vercel</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span id="wibClock" class="clock-pill">--:--:-- WIB</span>
+        <button id="themeToggle" class="icon-btn" type="button" title="Ganti Tema">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-card">
+      <div class="card-header">
+        <h2>Tambah Data Baru</h2>
+        <span id="modeBadge" class="badge">MODE: DEMO</span>
+      </div>
+      <form id="dataForm" class="stack">
+        <div class="field">
+          <label for="nama">Nama / Judul</label>
+          <input id="nama" name="nama" type="text" placeholder="Contoh: Laporan Mingguan" required />
+        </div>
+        <div class="field">
+          <label for="kategori">Kategori</label>
+          <select id="kategori" name="kategori">
+            <option value="Umum">Umum</option>
+            <option value="Penting">Penting</option>
+            <option value="Arsip">Arsip</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="catatan">Catatan</label>
+          <textarea id="catatan" name="catatan" rows="3" placeholder="Tulis keterangan singkat..."></textarea>
+        </div>
+        <button type="submit" id="submitBtn" class="btn-primary">Simpan Data</button>
+        <p id="statusMsg" class="status-msg" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card list-card">
+      <div class="card-header">
+        <h2>Daftar Data</h2>
+        <button id="refreshBtn" class="btn-secondary" type="button">Muat Ulang</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Kategori</th>
+              <th>Catatan</th>
+              <th>Waktu</th>
+              <th style="text-align:right;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="5" class="empty">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Starter Kit siap deploy ke GitHub &amp; Vercel. Edit <code>config.js</code> untuk menghubungkan API Anda.</div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
