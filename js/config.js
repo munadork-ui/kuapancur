@@ -19,7 +19,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const esc = t =>
   String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-const DEFAULT_LOGO = "img/logo-kua.png";
+const DEFAULT_LOGO = "img/logo_kua.png";
 
 const DEFAULT_ID = {
   kepala: "Cholid Abdullah, S.Ud, M.Ud.",
