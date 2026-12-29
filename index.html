@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>
 // GANTI dengan URL Web App Apps Script (berakhiran /exec)
-const API="";
+const API="https://script.google.com/macros/s/AKfycbyb5OeuJRYuIlTnlEV0lEn7szyRagRELJ8HqbbGvvvlT5-oxXCErHYdWjeqN74myfdfaA/exec";
 const post=b=>fetch(API,{method:"POST",body:JSON.stringify(b)}).then(x=>x.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j});
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
