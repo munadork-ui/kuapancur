@@ -4,7 +4,7 @@
 // GANTI dengan URL Web App Google Apps Script (berakhiran /exec) jika ingin
 // menyimpan data ke Google Spreadsheet.
 // Jika kosong (""), website berjalan otomatis menggunakan penyimpanan lokal browser (localStorage).
-const API = "";
+const API = "https://script.google.com/macros/s/AKfycbyb5OeuJRYuIlTnlEV0lEn7szyRagRELJ8HqbbGvvvlT5-oxXCErHYdWjeqN74myfdfaA/exec";
 
 const post = b =>
   fetch(API, { method: "POST", body: JSON.stringify(b) })
